@@ -1,0 +1,6 @@
+[project]
+name = "temporal"
+version = "0.1.0"
+dependencies = [
+    "temporalio>=1.28.0",
+]
