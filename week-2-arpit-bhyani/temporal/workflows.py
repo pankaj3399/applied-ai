@@ -60,7 +60,7 @@ class OrderWorkflow:
             start_to_close_timeout=timedelta(seconds=10),
         )
 
-        payment_attempts = 2  # first fails, second succeeds
+        payment_attempts = payment_result.get("attempts", 1)
 
         return OrderResult(
             order_id=order.order_id,

@@ -12,7 +12,7 @@ async def reserve_inventory(order_id: str) -> dict[str, str]:
 
 
 @activity.defn
-async def process_payment(order_id: str, amount: float) -> dict[str, str]:
+async def process_payment(order_id: str, amount: float) -> dict[str, str | int]:
     attempt = activity.info().attempt
     logger.info(
         "Processing payment for order %s, amount=%.2f, attempt=%d",
@@ -25,7 +25,7 @@ async def process_payment(order_id: str, amount: float) -> dict[str, str]:
     if attempt == 1:
         raise RuntimeError("Payment service temporarily unavailable")
 
-    return {"status": "paid"}
+    return {"status": "paid", "attempts": attempt}
 
 
 @activity.defn
